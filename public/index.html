@@ -169,6 +169,8 @@ html.lenis,html.lenis body{height:auto}
 #cabox button{flex:none;width:28px;height:28px;display:grid;place-items:center;background:#161c18;border:0;border-radius:7px;cursor:pointer;color:inherit}
 #cabox button:hover{background:var(--emd)}
 #cabox svg{width:13px;height:13px;fill:none;stroke:currentColor}
+@media(max-width:480px){#cabox{gap:8px;padding:6px 6px 6px 10px}#cabox .v{font-size:10.4px;letter-spacing:0}}
+@media(max-width:385px){#cabox .v{white-space:normal;word-break:break-all;text-overflow:clip;line-height:1.35}}
 .kick{font:11.5px/1.6 var(--mono);letter-spacing:.22em;text-transform:uppercase;opacity:.8}
 .wm{margin:18px 0 26px;font:800 120px/.8 var(--sans);font-stretch:118%;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
 .wm .c{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em 0 .02em;margin:-.06em 0 -.02em}
@@ -1103,7 +1105,7 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
 <script src="js/lenis.min.js"></script>
 <script>
 "use strict";
-const CA = "";
+const CA = "0x8c46959adf4e1e447c746f2626d39c39c3126adb";
 const X_URL = "https://x.com/EphorisElysium";
 const CHAIN = { id: 99901, hex: "0x1863d", rpc: "https://rpc.elysium.kinetiq.xyz", explorer: "https://elysium.kinetiq.xyz/explorer" };
 /* focus = subject of each painting, image coords from top-left */
