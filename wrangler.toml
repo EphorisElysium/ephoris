@@ -1,0 +1,29 @@
+name = "ephoris"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+# routes = [ { pattern = "your.domain", custom_domain = true } ]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/v1/*", "/mcp"]
+
+# npx wrangler kv namespace create EPHORIS_DB
+[[kv_namespaces]]
+binding = "EPHORIS_DB"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+[[durable_objects.bindings]]
+name = "EPHOR"
+class_name = "Ephor"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ephor"]
+
+[observability]
+enabled = true
+
+[vars]
+EXPLORER_TX = "https://elysium.kinetiq.xyz/explorer/transaction/"
