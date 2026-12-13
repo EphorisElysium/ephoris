@@ -1,0 +1,27 @@
+name: Verify vault bytecode
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Compile EphorisAccount with solc 0.8.24
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install solc 0.8.24
+        run: npm install --prefix .ci --no-audit --no-fund solc@0.8.24 @noble/hashes@1.8.0
+
+      - name: Compile and compare with src/account-bytecode.js
+        run: node scripts/verify-vault.mjs
