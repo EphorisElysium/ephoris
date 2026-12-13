@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If this is a security issue, stop here and follow SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - App (ephoris.tech/app)
+        - Agent API (/v1)
+        - MCP
+        - Guarded vault (EphorisAccount)
+        - Site
+        - Self-hosted deployment
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check id or transaction hash
+      description: Optional. A check id from /v1/check/{id} or an Elysium transaction hash helps a lot.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Response or logs
+      description: Paste the API response or the error. Remove any API key first.
+      render: json

@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a rule, an integration or an improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should EPHORIS do? For a new rule, say when it should WARN and when it should BLOCK.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Optional. Protocols, contracts or agents involved, links, examples.
