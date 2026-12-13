@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPHORIS App</title>
+<meta name="description" content="The Ephoris app: your law, your agent keys, your vault and every verdict, on Elysium.">
+<link rel="icon" href="/favicon.png?v=5">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="preload" href="/fonts/corm-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"News";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Cinzel";src:url(/fonts/cinzel-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Corm";src:url(/fonts/corm-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Corm";src:url(/fonts/corm-400-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Mono";src:url(/fonts/mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#131a15;--ink2:#3a443d;--mut:#737b74;--stone:#e4e2d9;--paper:#f4f2ec;--rule:rgba(19,26,21,.12);--em:#127a4c;--ok:#1f8a5a;--wa:#a8761c;--bl:#b04436;
+  --cap:"Cinzel",serif;--disp:"Corm",Georgia,serif;--body:"News",Georgia,serif;--ui:"Archivo",system-ui,sans-serif;--mono:"Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:128px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:url(/img/3m.webp) center 30%/cover;opacity:.12;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none;z-index:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgb(228,226,217);border-bottom:1px solid var(--rule)}
+.bar{max-width:1344px;margin:0 auto;height:68px;display:flex;align-items:center;gap:18px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:34px;height:34px;border-radius:7px;box-shadow:0 0 0 1px rgba(19,26,21,.12)}
+.brand b{font:600 17px var(--cap);letter-spacing:.07em}
+.brand small{font:10.5px var(--mono);letter-spacing:.18em;color:var(--mut);padding:3px 7px;border:1px solid var(--rule);border-radius:6px}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.back{font:500 13px var(--ui);color:var(--ink2);text-decoration:none;padding:8px 6px}
+.gatep{display:flex;align-items:center;gap:8px;font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding:8px 12px;border:1px solid var(--rule);border-radius:999px;white-space:nowrap}
+.gatep i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(31,138,90,.15)}
+.gatep.fz i{background:var(--bl);box-shadow:0 0 0 3px rgba(176,68,54,.15)}
+.wal{font:500 13px var(--mono);padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--paper);border:0;white-space:nowrap}
+.wal.on{background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
+.wal .dx{display:none}
+nav.tabs{max-width:1344px;margin:0 auto;display:flex;gap:4px;padding:0 26px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{font:500 14px var(--ui);padding:7px 14px;border-radius:999px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+nav.tabs a.on{background:var(--ink);color:var(--paper)}
+/* layout */
+main{position:relative;z-index:1;max-width:1344px;margin:0 auto;padding:36px 32px 80px}
+section{padding:34px 0 28px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+.lab{font:11.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+h1,h2{margin:0;font:400 52px/1.02 var(--disp);letter-spacing:-.01em}
+h2{font-size:42px}
+h1 em,h2 em{font-style:italic;color:var(--em)}
+.hd p{margin:10px 0 0;color:var(--ink2);font-size:17px;max-width:62ch}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.g12{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.card{background:#fbfaf6;border:1px solid var(--rule);border-radius:18px;padding:22px 24px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px rgba(19,26,21,.05);min-width:0}
+.card h3{margin:0 0 4px;font:600 13px var(--cap);letter-spacing:.08em}
+.s{font-size:14px;color:var(--mut)}
+.st b{display:block;margin-top:14px;font:400 44px/1 var(--disp)}
+.st b small{font-size:22px;color:var(--mut)}
+.meter{height:6px;border-radius:6px;background:rgba(19,26,21,.08);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .6s}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px;flex:none}
+.d-OK{background:var(--ok)}.d-WARN{background:var(--wa)}.d-BLOCK{background:var(--bl)}
+table{width:100%;border-collapse:collapse}
+th{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+td{padding:13px 12px;border-bottom:1px solid var(--rule);font-size:15px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.mono{font:13px var(--mono);color:var(--ink2)}
+.v{font:600 11.5px var(--cap);letter-spacing:.08em}
+.r{text-align:right}
+.empty td,.empty{color:var(--mut);font-style:italic}
+/* forms */
+.f{display:block;margin-bottom:14px}
+.f>span{display:block;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 7px}
+.in{width:100%;font:14px var(--mono);padding:11px 13px;border-radius:10px;border:1px solid rgba(19,26,21,.18);background:#fff;color:var(--ink);outline:none}
+.in:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(18,122,76,.12)}
+textarea.in{min-height:86px;resize:vertical}
+select.in{appearance:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row .in{flex:1 1 160px;width:auto;min-width:0}
+.btn{transition:background .2s,color .2s,border-color .2s;font:600 14px var(--ui);padding:11px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);white-space:nowrap}
+.btn.g{background:transparent;color:var(--ink);border-color:rgba(19,26,21,.28)}
+.btn.g:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.e{background:var(--ink);border-color:var(--ink)}
+.btn.e:hover,.btn:hover{background:var(--em);border-color:var(--em)}
+.btn.r{background:transparent;color:var(--bl);border-color:rgba(176,68,54,.55)}
+.btn.r:hover{background:var(--bl);color:#fff;border-color:var(--bl)}
+.btn.sm{font-size:13px;padding:8px 14px}
+.msg{min-height:20px;margin-top:10px;font:13px var(--mono);color:var(--ink2)}
+.msg.ok{color:var(--em)}.msg.err{color:var(--bl)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0}
+.kv dt,.kv dd{padding:11px 0;border-bottom:1px solid var(--rule);margin:0}
+.kv dt{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-right:18px;padding-top:14px}
+.kv dd{text-align:right;font:14px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.kv dt:nth-last-child(2),.kv dd:last-child{border-bottom:0}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.list li b{display:block;font:600 15px var(--ui)}
+.list li small{display:block;font:12px var(--mono);color:var(--mut);overflow-wrap:anywhere}
+.list li.off{opacity:.55}
+.newkey{margin-top:14px;padding:14px;border-radius:12px;background:#fff;border:1px dashed rgba(18,122,76,.4)}
+.newkey span{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--em);margin-bottom:8px}
+.newkey code{display:block;font:13px var(--mono);overflow-wrap:anywhere;margin-bottom:10px}
+/* gate state */
+.gst{padding:4px 0 4px 20px;border-left:2px solid var(--ok);margin:14px 0 20px}
+.gst.fz{border-color:var(--bl)}
+.gst .k{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.gst b{display:block;font:600 30px/1.1 var(--cap);letter-spacing:.06em;margin:6px 0 4px}
+.gst .n{font:13px var(--mono);color:var(--mut)}
+/* verdict */
+.vc{margin-top:16px;border:1px solid var(--rule);border-left:3px solid var(--ok);border-radius:14px;background:#fff;padding:18px 20px}
+.vc.WARN{border-left-color:var(--wa)}.vc.BLOCK{border-left-color:var(--bl)}
+.vc .vt{display:flex;align-items:center;gap:10px;font:600 15px var(--cap);letter-spacing:.1em}
+.vc .vs{margin:8px 0 0;font-size:16px}
+.vc ul{margin:12px 0 0;padding:0;list-style:none}
+.vc li{font-size:14.5px;padding:5px 0 5px 18px;position:relative;color:var(--ink2)}
+.vc li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--mut)}
+.vc li.block::before{background:var(--bl)}.vc li.warn::before{background:var(--wa)}.vc li.pass::before{background:var(--ok)}
+.vc table{margin-top:12px}
+.vc td{font:13px var(--mono);padding:8px 0}
+.vc .neg{color:var(--bl)}.vc .pos{color:var(--em)}
+.vc .vm{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font:12px var(--mono);color:var(--mut)}
+.vc .vm button{all:unset;cursor:pointer;color:var(--em);text-decoration:underline;text-underline-offset:3px}
+.vc .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.vc .act .note{font:13px var(--mono);color:var(--ink2)}
+/* oracle */
+.chat{height:420px;overflow-y:auto;padding:4px 2px;display:flex;flex-direction:column;gap:12px}
+.bub{max-width:82%;padding:12px 16px;border-radius:16px;font-size:15.5px;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:#fff;border:1px solid var(--rule);border-bottom-left-radius:4px}
+.bub.a i{display:block;font:600 11px var(--cap);letter-spacing:.12em;font-style:normal;color:var(--em);margin-bottom:4px}
+.typing{font:13px var(--mono);color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:13px var(--ui);padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent}
+/* docs */
+pre{margin:0;padding:18px;border-radius:12px;background:#131a15;color:#e8e6dc;font:12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.dtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dtabs button{font:500 13px var(--ui);padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent}
+.dtabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;transition:.3s;background:var(--ink);color:var(--paper);font:13px var(--mono);padding:12px 18px;border-radius:999px;z-index:50;pointer-events:none;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--bl)}
+#modal{position:fixed;inset:0;background:rgba(19,26,21,.4);display:grid;place-items:center;z-index:60}
+#modal .box{background:var(--paper);border-radius:18px;padding:22px;width:min(360px,92vw)}
+#modal .box button.w{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--rule);background:#fff;margin-top:8px;font:500 15px var(--ui)}
+#modal .box img{width:24px;height:24px}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+  .bar{padding:0 16px;gap:10px;height:60px}.brand small,.back,.gatep span{display:none}.gatep{padding:9px}
+  .wal{padding:9px 12px}.wal .dc{display:none}.wal .dx{display:inline}
+  nav.tabs{padding:0 12px 10px}
+  main{padding:22px 16px 60px}
+  h1{font-size:38px}h2{font-size:32px}
+  .g4,.g2{grid-template-columns:minmax(0,1fr)}
+  .card{padding:18px}
+  .hd p{font-size:16px}
+  .bub{max-width:92%}
+  html{scroll-padding-top:116px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/app/"><img src="/img/pp-nav.webp?v=3" alt=""><b>EPHORIS</b><small>APP</small></a>
+    <div class="right">
+      <a class="back" href="/">Back to site</a>
+      <span class="gatep" id="gp"><i></i><span id="gpt">Gate open</span></span>
+      <button class="wal" id="connect">Connect wallet</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main>
+<section id="overview">
+  <div class="hd">
+    <div><div class="lab">Overview</div><h1 id="ov-h">Your gate, <em>at a glance.</em></h1><p id="ov-p">Connect your wallet to see your law, your agents, your vault and every verdict they received.</p></div>
+    <div class="row"><a class="btn g" href="#trial">Put a transaction on trial</a><button class="btn r" id="ov-frz">Freeze every agent</button></div>
+  </div>
+  <div class="grid g4">
+    <div class="card st"><h3>Spent today</h3><div class="s" id="ov-sp-s">Against your daily ceiling</div><b id="ov-sp">$0</b><div class="meter"><i id="ov-bar"></i></div></div>
+    <div class="card st"><h3>Verdicts today</h3><div class="s">From all your agents</div><b id="ov-vd">0</b><div class="s" style="margin-top:12px" id="ov-vd2"><span class="dot d-OK"></span>0 OK &nbsp; <span class="dot d-WARN"></span>0 WARN &nbsp; <span class="dot d-BLOCK"></span>0 BLOCK</div></div>
+    <div class="card st"><h3>Agent keys</h3><div class="s">Bound to this wallet</div><b id="ov-k">0 <small>active</small></b><div class="s" style="margin-top:12px" id="ov-k2">No call yet</div></div>
+    <div class="card st"><h3>Your law</h3><div class="s">Sealed by your signature</div><b id="ov-l">None</b><div class="s" style="margin-top:12px" id="ov-l2">Default: warn on risk</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:18px">
+    <div class="card"><div class="cta"><h3>Latest verdicts</h3><a class="s" href="#record">Open the record</a></div>
+      <div class="tw"><table style="margin-top:10px"><thead><tr><th>Time</th><th>Source</th><th>Verdict</th><th>Reason</th><th class="r">Out</th></tr></thead><tbody id="ov-t"><tr class="empty"><td colspan="5">No verdicts yet.</td></tr></tbody></table></div>
+    </div>
+    <div class="card"><h3>Vault</h3><div class="s">Funds your agents can only move with an OK</div>
+      <dl class="kv" id="ov-v" style="margin-top:12px"><dt>State</dt><dd>Connect first</dd></dl>
+      <div style="margin-top:14px"><a class="btn g sm" href="#vault">Manage the vault</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="law">
+  <div class="hd"><div><div class="lab">Law</div><h2>The rules every agent <em>answers to.</em></h2><p>Sealed by your wallet signature. Change it any time, the next check reads the new law.</p></div></div>
+  <div class="grid g12">
+    <div class="card"><h3>Current law</h3><dl class="kv" id="r-cur" style="margin-top:10px"></dl></div>
+    <div class="card">
+      <h3>Write the law</h3>
+      <div class="grid g2" style="margin-top:14px;gap:0 14px">
+        <label class="f"><span>Max per transaction, USD</span><input class="in" id="r-tx" inputmode="decimal" placeholder="no limit"></label>
+        <label class="f"><span>Max per day, USD</span><input class="in" id="r-day" inputmode="decimal" placeholder="no limit"></label>
+        <label class="f"><span>Max slippage, %</span><input class="in" id="r-slip" inputmode="decimal" placeholder="no limit"></label>
+        <label class="f"><span>Unlimited approvals</span><select class="in" id="r-appr"><option value="warn">Warn</option><option value="block">Block</option></select></label>
+        <label class="f"><span>Allowed contracts, one per line</span><textarea class="in" id="r-allow" placeholder="empty = any contract"></textarea></label>
+        <label class="f"><span>Blocked tokens, one per line</span><textarea class="in" id="r-blockt" placeholder="0x…"></textarea></label>
+        <label class="f"><span>Unpriced outflow</span><select class="in" id="r-unp"><option value="warn">Warn</option><option value="block">Block</option></select></label>
+      </div>
+      <button class="btn e" id="r-save">Seal the law</button>
+      <div class="msg" id="r-msg"></div>
+    </div>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="hd"><div><div class="lab">Keys</div><h2>One key <em>per agent.</em></h2><p>Each key is bound to your wallet and your law. Revoke one in a click, or freeze them all.</p></div></div>
+  <div class="grid g12">
+    <div class="card">
+      <h3>The gate</h3>
+      <div class="gst" id="g-st"><div class="k">State</div><b id="g-b">Open</b><div class="n" id="g-n">Connect first</div></div>
+      <button class="btn r" id="f-btn">Freeze every agent</button>
+      <div class="msg" id="f-msg"></div>
+    </div>
+    <div class="card">
+      <h3>Agent keys</h3>
+      <div class="row" style="margin-top:12px"><input class="in" id="k-name" placeholder="Name this agent" maxlength="40"><button class="btn e" id="k-new">Forge key</button></div>
+      <div id="k-show"></div>
+      <ul class="list" id="k-list"></ul>
+      <div class="msg" id="k-msg"></div>
+    </div>
+  </div>
+</section>
+
+<section id="vault">
+  <div class="hd"><div><div class="lab">Vault</div><h2>A law the chain <em>enforces.</em></h2><p>Agents move the vault's funds only with a permit Ephoris signs for a verdict OK, one call at a time. You keep the master hand: withdraw, remove an agent or freeze them on chain, no permit needed.</p></div><a class="btn g sm" href="/contracts/EphorisAccount.sol" target="_blank" rel="noopener">Read the contract</a></div>
+  <div class="grid g2">
+    <div class="card"><h3>Your vault</h3><div id="v-body"></div><div class="msg" id="v-msg"></div></div>
+    <div class="card"><h3>Agents of the vault</h3><div class="s">Allow the address your agent signs with. It also needs an Ephoris key to ask for permits.</div>
+      <div class="grid g2" style="margin-top:14px;gap:10px"><input class="in" id="va-name" placeholder="Agent name" maxlength="40"><input class="in" id="va-addr" placeholder="0x… agent address" spellcheck="false" autocomplete="off"></div>
+      <div class="row" style="margin-top:10px"><button class="btn e" id="va-add">Allow agent</button><button class="btn r" id="va-frz">Freeze agents on chain</button></div>
+      <ul class="list" id="va-list"></ul>
+      <div class="msg" id="va-msg"></div>
+    </div>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="hd"><div><div class="lab">Trial</div><h2>Judge a transaction <em>before it is signed.</em></h2><p>Replayed on Elysium against the latest block, weighed against your law, sealed OK, WARN or BLOCK.</p></div></div>
+  <div class="grid g12">
+    <div class="card">
+      <label class="f"><span>To</span><input class="in" id="t-to" placeholder="0x…" spellcheck="false" autocomplete="off"></label>
+      <label class="f"><span>Value, HYPE</span><input class="in" id="t-val" placeholder="0" inputmode="decimal"></label>
+      <label class="f"><span>Calldata</span><input class="in" id="t-data" placeholder="0x" spellcheck="false"></label>
+      <label class="f"><span>Intent</span><input class="in" id="t-int" placeholder="What should this do?"></label>
+      <div class="row hide" id="t-from" style="margin-bottom:14px"><label class="s"><input type="radio" name="tfrom" value="vault" checked> From my vault</label><label class="s"><input type="radio" name="tfrom" value="wallet"> From my wallet</label></div>
+      <button class="btn e" id="t-go">Simulate and judge</button>
+      <div class="msg" id="t-msg"></div>
+    </div>
+    <div class="card"><h3>Verdict</h3><div id="t-out"><p class="s">The verdict appears here.</p></div></div>
+  </div>
+</section>
+
+<section id="oracle">
+  <div class="hd"><div><div class="lab">Oracle</div><h2>Ask in plain words, <em>get a verdict.</em></h2><p>The oracle drafts the transaction, Ephoris judges it, you decide.</p></div></div>
+  <div class="card">
+    <div class="chat" id="chat"></div>
+    <div class="row" style="margin-top:12px"><input class="in" id="o-in" placeholder="Send 0.05 HYPE to 0x…"><button class="btn e" id="o-go">Ask</button></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="hd"><div><div class="lab">Record</div><h2>Every verdict, <em>kept.</em></h2><p>Your last checks with their reasons. Read the public record of any wallet below.</p></div></div>
+  <div class="grid g21">
+    <div class="card"><h3>Your record</h3><div class="tw"><table style="margin-top:10px"><thead><tr><th>Time</th><th>Source</th><th>Verdict</th><th>Reason</th><th>To</th><th class="r">Out</th></tr></thead><tbody id="rc-t"><tr class="empty"><td colspan="6">Connect your wallet to read your record.</td></tr></tbody></table></div></div>
+    <div class="card"><h3>Read a wallet</h3><div class="row" style="margin-top:12px"><input class="in" id="w-addr" placeholder="0x… wallet"><button class="btn g" id="w-go">Read</button></div><div class="msg" id="w-msg"></div><div id="w-out"></div></div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="hd"><div><div class="lab">Docs</div><h2>Wire your agent <em>in five minutes.</em></h2><p>REST or MCP. Forge a key above and it appears in the snippets.</p></div></div>
+  <div class="grid g21">
+    <div class="card"><div class="dtabs" id="dtabs"></div><pre id="code"></pre><div class="row" style="margin-top:12px"><button class="btn g sm" id="d-cp">Copy</button></div></div>
+    <div class="card"><h3>Endpoints</h3><dl class="kv" id="eps" style="margin-top:10px"></dl></div>
+  </div>
+</section>
+</main>
+
+<div id="toast"></div>
+<div id="modal" class="hide"><div class="box"><h3 style="font:600 14px var(--cap);letter-spacing:.08em;margin:0 0 6px">Choose a wallet</h3><div id="m-l"></div><button class="btn g sm" id="m-x" style="margin-top:12px">Cancel</button></div></div>
+
+<script src="/js/lenis.min.js"></script>
+<script>
+"use strict";
+const CHAIN = { id: 99901, hex: "0x1863d", rpc: "https://rpc.elysium.kinetiq.xyz", explorer: "https://elysium.kinetiq.xyz/explorer" };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const lc = (a) => String(a || "").toLowerCase();
+const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(String(a || "").trim());
+const short = (a) => (a && a.length > 12 ? a.slice(0, 6) + "…" + a.slice(-4) : a || "");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const usd = (x) => "$" + Number(x || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+const ago = (t) => { const s = (Date.now() - t) / 1000; return s < 60 ? "now" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : Math.floor(s / 86400) + "d ago"; };
+const hm = (t) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+let toastT;
+function toast(t, err) { const e = $("#toast"); e.textContent = t; e.className = "on" + (err ? " err" : ""); clearTimeout(toastT); toastT = setTimeout(() => (e.className = ""), 4200); }
+function say(id, t, kind) { const e = $(id); if (!e) return; e.textContent = t || ""; e.className = "msg" + (kind ? " " + kind : ""); }
+const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+const utf8hex = (s) => "0x" + hex(new TextEncoder().encode(s));
+async function sha256hex(s) { return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))); }
+function randHex(n) { const b = new Uint8Array(n); crypto.getRandomValues(b); return hex(b); }
+function toWei(s) {
+  s = String(s == null ? "" : s).trim().replace(/,/g, ".");
+  if (s === "") return "0";
+  if (!/^\d*\.?\d*$/.test(s) || s === ".") throw new Error("Amount must be a number");
+  const [i, f = ""] = s.split(".");
+  if (f.length > 18) throw new Error("Too many decimals");
+  return (BigInt(i || "0") * 10n ** 18n + BigInt((f + "0".repeat(18)).slice(0, 18))).toString();
+}
+const fromWei = (w, dp = 4) => { const v = BigInt(w || 0), i = v / 10n ** 18n, f = (v % 10n ** 18n).toString().padStart(18, "0").slice(0, dp).replace(/0+$/, ""); return i + (f ? "." + f : ""); };
+async function copy(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok || "Copied"); } catch { toast("Copy failed", true); } }
+
+/* ---------- api + wallet */
+const S = { session: null, wallet: null, rdns: null, provider: null, me: null, providers: new Map(), history: [] };
+async function api(path, opt = {}) {
+  const headers = { "content-type": "application/json" };
+  if (S.session) headers.authorization = "Bearer " + S.session;
+  const r = await fetch(path, { ...opt, headers: { ...headers, ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({ error: "Server error" }));
+  if (!r.ok) {
+    const e = new Error(j.error || "HTTP " + r.status); e.status = r.status;
+    if (r.status === 401 && S.session && /session|sign in/i.test(e.message)) { localLogout(); toast("Session expired, connect again", true); }
+    throw e;
+  }
+  return j;
+}
+const post = (p, b) => api(p, { method: "POST", body: JSON.stringify(b || {}) });
+window.addEventListener("eip6963:announceProvider", (e) => { if (e.detail && e.detail.info) S.providers.set(e.detail.info.rdns, e.detail); });
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+function pickProvider() {
+  return new Promise((res, rej) => {
+    let list = [...S.providers.values()];
+    if (!list.length && window.ethereum) list = [{ info: { name: "Browser wallet", rdns: "injected", icon: "" }, provider: window.ethereum }];
+    if (!list.length) return rej(new Error("No wallet found. Install MetaMask, then reload."));
+    const saved = list.find((w) => w.info.rdns === S.rdns);
+    if (saved) return res(saved);
+    if (list.length === 1) return res(list[0]);
+    list.sort((a, b) => (b.info.rdns === "io.metamask") - (a.info.rdns === "io.metamask"));
+    const box = $("#m-l"); box.innerHTML = "";
+    list.forEach((w) => {
+      const b = document.createElement("button"); b.className = "w";
+      b.innerHTML = (w.info.icon ? `<img src="${esc(w.info.icon)}" alt="">` : "") + `<span>${esc(w.info.name)}</span>`;
+      b.onclick = () => { $("#modal").classList.add("hide"); res(w); };
+      box.appendChild(b);
+    });
+    $("#m-x").onclick = () => { $("#modal").classList.add("hide"); rej(new Error("No wallet chosen")); };
+    $("#modal").classList.remove("hide");
+  });
+}
+async function ensureProvider() {
+  if (!S.provider) { const w = await pickProvider(); S.provider = w.provider; S.rdns = w.info.rdns; }
+  const acc = await S.provider.request({ method: "eth_requestAccounts" });
+  if (!acc || !acc[0]) throw new Error("No account in wallet");
+  const a = lc(acc[0]);
+  if (S.wallet && a !== S.wallet) throw new Error(`Switch your wallet to ${short(S.wallet)} or disconnect first`);
+  return a;
+}
+async function signAction(action, payload = "{}") {
+  const a = await ensureProvider();
+  const msg = `EPHORIS\nAction: ${action}\nWallet: ${a}\nPayload: ${await sha256hex(payload)}\nNonce: ${randHex(32)}\nIssued: ${new Date().toISOString()}`;
+  const signature = await S.provider.request({ method: "personal_sign", params: [utf8hex(msg), a] });
+  return { message: msg, signature, wallet: a };
+}
+let connecting = null;
+async function connect() {
+  if (connecting) return connecting;
+  const b = $("#connect"); b.disabled = true;
+  connecting = (async () => {
+    try {
+      S.wallet = null;
+      const sg = await signAction("Sign in");
+      const r = await post("/api/login", { message: sg.message, signature: sg.signature });
+      S.session = r.session; S.wallet = lc(r.wallet);
+      LS.set("ephoris", { session: S.session, wallet: S.wallet, rdns: S.rdns });
+      await refreshMe();
+      toast("Signed in as " + short(S.wallet));
+    } catch (e) { toast(niceErr(e), true); if (!S.session) S.wallet = null; }
+    b.disabled = false; paint(); connecting = null;
+  })();
+  return connecting;
+}
+async function needSession() { if (S.session) return true; await connect(); return !!S.session; }
+function localLogout() { S.session = null; S.wallet = null; S.me = null; S.provider = null; S.history = []; LS.del("ephoris"); paint(); }
+async function disconnect() { try { if (S.session) await post("/api/logout"); } catch {} localLogout(); toast("Disconnected"); }
+function niceErr(e) {
+  const m = (e && (e.message || e.reason)) || String(e);
+  if (e && (e.code === 4001 || /user (rejected|denied)/i.test(m))) return "Request rejected in wallet";
+  return m.replace(/^Error:\s*/, "").slice(0, 220);
+}
+async function ensureChain() {
+  try { await S.provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN.hex }] }); }
+  catch (e) {
+    if (e && (e.code === 4902 || /unrecognized|not been added|unknown chain/i.test(e.message || ""))) {
+      await S.provider.request({ method: "wallet_addEthereumChain", params: [{ chainId: CHAIN.hex, chainName: "Elysium", nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 }, rpcUrls: [CHAIN.rpc], blockExplorerUrls: [CHAIN.explorer] }] });
+    } else throw e;
+  }
+}
+async function sendTx(tx) {
+  const a = await ensureProvider();
+  await ensureChain();
+  const p = { from: a, data: tx.data || "0x", value: "0x" + BigInt(tx.value || 0).toString(16) };
+  if (tx.to) p.to = tx.to;
+  try { const g = await S.provider.request({ method: "eth_estimateGas", params: [p] }); p.gas = "0x" + ((BigInt(g) * 12n) / 10n).toString(16); } catch {}
+  return await S.provider.request({ method: "eth_sendTransaction", params: [p] });
+}
+async function waitReceipt(h) {
+  for (let i = 0; i < 60; i++) {
+    const r = await S.provider.request({ method: "eth_getTransactionReceipt", params: [h] }).catch(() => null);
+    if (r) { if (r.status !== "0x1") throw new Error("Reverted on Elysium"); return r; }
+    await sleep(2000);
+  }
+  throw new Error("Still pending, check the explorer");
+}
+async function reportTx(checkId, txHash) {
+  for (let i = 0; i < 16; i++) {
+    try { const r = await post("/api/report", { checkId, txHash }); if (r.status !== "pending") return r; }
+    catch (e) { if (e.status !== 404) throw e; }
+    await sleep(2500);
+  }
+  return { txHash, status: "pending", explorer: CHAIN.explorer + "/transaction/" + txHash };
+}
+async function refreshMe() { S.me = await api("/api/me"); paint(); }
+
+/* ---------- vault encoding */
+const W32 = (h) => String(h).replace(/^0x/, "").toLowerCase().padStart(64, "0");
+const wU = (v) => W32(BigInt(v).toString(16));
+const ENC = {
+  setAgent: (a, on) => "0x97d8c676" + W32(a) + wU(on ? 1 : 0),
+  freezeAgents: (on) => "0x5516085e" + wU(on ? 1 : 0),
+  setEphor: (a) => "0x01e4e218" + W32(a),
+  ownerExecute: (to, value, data = "0x") => { const d = data.replace(/^0x/, ""), pad = d + "0".repeat((64 - (d.length % 64)) % 64); return "0x4815ff17" + W32(to) + wU(value) + wU(96) + wU(d.length / 2) + pad; },
+};
+const vault = () => (S.me && S.me.guard && S.me.guard.account) || null;
+
+/* ---------- verdict card */
+function verdictCard(rec, opts = {}) {
+  const el = document.createElement("div");
+  el.className = "vc " + rec.verdict;
+  const reasons = (rec.reasons || []).map((r) => `<li class="${esc(r.level)}">${esc(r.msg)}</li>`).join("") + (rec.passed || []).map((p) => `<li class="pass">${esc(p)} passed</li>`).join("");
+  const rows = (rec.changes || []).map((c) => `<tr><td class="${String(c.delta).startsWith("-") ? "neg" : "pos"}">${esc(c.amount)} ${esc(c.symbol)}</td><td class="r">${c.usd == null ? "unpriced" : usd(Math.abs(c.usd))}</td></tr>`).join("")
+    + (rec.approvals || []).map((a) => `<tr><td>approve ${a.unlimited ? "unlimited " : ""}${esc(a.symbol)} to ${esc(short(a.spender))}</td><td class="r">${esc(a.kind)}</td></tr>`).join("");
+  el.innerHTML = `<div class="vt"><span class="dot d-${esc(rec.verdict)}"></span>${rec.verdict === "OK" ? "OK" : rec.verdict === "WARN" ? "WARN" : "BLOCK"}</div>
+    <p class="vs">${esc(rec.summary)}</p>${reasons ? `<ul>${reasons}</ul>` : ""}${rows ? `<table>${rows}</table>` : ""}
+    <div class="vm"><span>simulation ${esc(rec.simulation && rec.simulation.mode)}</span><span>gas ≈ ${esc(rec.gas && rec.gas.hype)} HYPE</span>${rec.spentTodayUsd != null ? `<span>spent today ${usd(rec.spentTodayUsd)}</span>` : ""}<span><a href="/v1/check/${esc(rec.id)}" target="_blank" rel="noopener">check ${esc(rec.id)}</a></span>${rec.seal ? `<span>sealed by ${esc(short(rec.seal.signer))} · <button type="button" class="vf">verify</button></span>` : ""}${rec.account ? `<span>from vault ${esc(short(rec.account.address))}</span>` : ""}</div>
+    <div class="act"></div>`;
+  const act = $(".act", el), vf = $(".vf", el);
+  if (vf) vf.onclick = async () => { vf.disabled = true; try { const r = await post("/v1/verify", { seal: rec.seal }); vf.textContent = r.valid ? "seal valid" : "seal INVALID"; } catch { vf.textContent = "verify failed"; } };
+  if (!opts.sign) return el;
+  const st = document.createElement("span"); st.className = "note";
+  const done = (r, h, lbl) => { st.innerHTML = `${r.status === "success" ? lbl : r.status === "reverted" ? "Reverted on chain" : "Pending"} · <a href="${esc(r.explorer)}" target="_blank" rel="noopener">${esc(short(h))}</a>`; refreshMe().catch(() => {}); };
+  const mk = (label, cls, fn) => { const b = document.createElement("button"); b.className = "btn sm " + cls; b.textContent = label; b.onclick = async () => { b.disabled = true; try { await fn(b); } catch (e) { st.textContent = niceErr(e); b.disabled = false; } }; return b; };
+  const warnList = () => (rec.reasons || []).map((r) => "· " + r.msg).join("\n");
+  if (rec.account) {
+    if (rec.permit && rec.permit.issued) act.append(mk("Execute through the vault", "e", async (b) => { st.textContent = "Waiting for your wallet…"; const h = await sendTx(rec.permit.execute); st.textContent = "Sent. Confirming on Elysium…"; done(await reportTx(rec.id, h), h, "Executed by the vault"); b.remove(); }), st);
+    else if (rec.verdict === "WARN" && rec.tx.to) { st.textContent = "No permit on a warning. As the owner you still can."; act.append(mk("Run as owner", "g", async (b) => { if (!confirm("This transaction raised warnings:\n\n" + warnList() + "\n\nRun it from your vault as the owner?")) { b.disabled = false; return; } const h = await sendTx({ to: rec.account.address, data: ENC.ownerExecute(rec.tx.to, rec.tx.value, rec.tx.data) }); st.innerHTML = `Sent by the owner · <a href="${CHAIN.explorer}/transaction/${esc(h)}" target="_blank" rel="noopener">${esc(short(h))}</a>`; b.remove(); }), st); }
+    else { st.textContent = (rec.permit && rec.permit.reason) || "Blocked by your law. No permit, nothing moves."; act.append(st); }
+    return el;
+  }
+  if (rec.verdict !== "BLOCK") act.append(mk(rec.verdict === "OK" ? "Sign in wallet" : "Sign despite warning", rec.verdict === "OK" ? "e" : "g", async (b) => {
+    if (rec.verdict === "WARN" && !confirm("This transaction raised warnings:\n\n" + warnList() + "\n\nSign it anyway?")) { b.disabled = false; return; }
+    st.textContent = "Waiting for your wallet…"; const h = await sendTx(rec.tx); st.textContent = "Sent. Confirming on Elysium…"; done(await reportTx(rec.id, h), h, "Executed"); b.remove();
+  }), st);
+  else { st.textContent = "Blocked by your law. Nothing to sign."; act.append(st); }
+  return el;
+}
+
+/* ---------- paint */
+const today = (t) => new Date(t).toDateString() === new Date().toDateString();
+function rowHtml(e, withTo) {
+  const reason = (e.reasons && e.reasons[0]) || (e.verdict === "OK" ? "All rules passed" : "");
+  return `<tr><td class="mono">${hm(e.at)}</td><td>${esc(e.key || e.source || "")}</td><td><span class="dot d-${esc(e.verdict)}"></span><span class="v">${esc(e.verdict)}</span></td><td>${esc(reason)}</td>${withTo ? `<td class="mono">${esc(short(e.to || "deploy"))}</td>` : ""}<td class="mono r">${e.outUsd != null ? usd(e.outUsd) : "-"}</td></tr>`;
+}
+function paint() {
+  const on = !!S.session, me = S.me || {}, fr = me.frozen, R = (me.rules && me.rules.rules) || null, keys = me.keys || [], log = me.log || [];
+  const b = $("#connect"); b.innerHTML = on ? esc(short(S.wallet)) + '<span class="dc"> · Disconnect</span><span class="dx" aria-label="Disconnect"> ✕</span>' : "Connect wallet"; b.title = on ? "Disconnect" : ""; b.className = "wal" + (on ? " on" : "");
+  $("#gp").className = "gatep" + (fr ? " fz" : ""); $("#gpt").textContent = fr ? "Gate frozen" : "Gate open";
+  // overview
+  $("#ov-h").innerHTML = !on ? "Your gate, <em>at a glance.</em>" : fr ? "Your gate is <em>frozen.</em>" : "Your gate is <em>open.</em>";
+  const act = keys.filter((k) => !k.revoked);
+  $("#ov-p").textContent = !on ? "Connect your wallet to see your law, your agents, your vault and every verdict they received." : `${act.length} agent key${act.length === 1 ? "" : "s"} answer${act.length === 1 ? "s" : ""} to your law today. Every transaction checked from this wallet is listed below with its verdict.`;
+  $("#ov-frz").textContent = fr ? "Unfreeze with signature" : "Freeze every agent"; $("#ov-frz").className = "btn " + (fr ? "e" : "r");
+  const sp = me.spentToday || 0, ceil = R && R.maxDayUsd != null ? R.maxDayUsd : null;
+  $("#ov-sp").innerHTML = usd(sp) + (ceil != null ? ` <small>/ ${usd(ceil)}</small>` : ""); $("#ov-sp-s").textContent = ceil != null ? "Against your daily ceiling" : "No daily ceiling set";
+  $("#ov-bar").style.width = ceil ? Math.min(100, (sp / ceil) * 100) + "%" : "0%";
+  const td = log.filter((e) => today(e.at)), c = (v) => td.filter((e) => e.verdict === v).length;
+  $("#ov-vd").textContent = td.length;
+  $("#ov-vd2").innerHTML = `<span class="dot d-OK"></span>${c("OK")} OK &nbsp; <span class="dot d-WARN"></span>${c("WARN")} WARN &nbsp; <span class="dot d-BLOCK"></span>${c("BLOCK")} BLOCK`;
+  $("#ov-k").innerHTML = `${act.length} <small>active</small>`;
+  const last = act.map((k) => k.lastUsed || 0).sort((a, b) => b - a)[0];
+  $("#ov-k2").textContent = last ? "Last call " + ago(last) : "No call yet";
+  const nRules = R ? [R.maxTxUsd != null, R.maxDayUsd != null, R.maxSlippagePct != null, (R.allowedContracts || []).length > 0, (R.blockedTokens || []).length > 0, true, true].filter(Boolean).length : 0;
+  $("#ov-l").innerHTML = R ? `${nRules} <small>rules</small>` : "None";
+  $("#ov-l2").textContent = R ? "Last sealed " + new Date(me.rules.updated).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "Default: warn on risk";
+  $("#ov-t").innerHTML = log.length ? log.slice(0, 6).map((e) => rowHtml(e, false)).join("") : `<tr class="empty"><td colspan="5">${on ? "No verdicts yet. Put a transaction on trial." : "Connect your wallet to see your verdicts."}</td></tr>`;
+  const v = vault();
+  $("#ov-v").innerHTML = !on ? "<dt>State</dt><dd>Connect first</dd>" : !v ? "<dt>State</dt><dd>No vault yet</dd>" : !v.valid ? "<dt>State</dt><dd>Unreadable</dd>"
+    : `<dt>Address</dt><dd>${esc(short(v.address))}</dd><dt>Balance</dt><dd>${fromWei(v.balance)} HYPE</dd><dt>Agents</dt><dd>${(v.agents || []).filter((a) => a.active).length} allowed${v.agentsFrozen ? ", frozen" : ""}</dd><dt>Permits used</dt><dd>${esc(v.nonce)}</dd>`;
+  // law
+  const row = (k, x) => `<dt>${k}</dt><dd>${x}</dd>`;
+  if (on && R) { $("#r-tx").value = R.maxTxUsd ?? ""; $("#r-day").value = R.maxDayUsd ?? ""; $("#r-slip").value = R.maxSlippagePct ?? ""; $("#r-allow").value = (R.allowedContracts || []).join("\n"); $("#r-blockt").value = (R.blockedTokens || []).join("\n"); $("#r-appr").value = R.unlimitedApprovals || "warn"; $("#r-unp").value = R.unpricedOutflow || "warn"; }
+  $("#r-cur").innerHTML = !on ? row("Wallet", "not connected") + row("Law", "connect to read it")
+    : R ? row("Sealed", new Date(me.rules.updated).toLocaleDateString()) + row("Per transaction", R.maxTxUsd != null ? usd(R.maxTxUsd) : "no limit") + row("Per day", R.maxDayUsd != null ? usd(R.maxDayUsd) : "no limit") + row("Spent today", usd(sp)) + row("Slippage", R.maxSlippagePct != null ? R.maxSlippagePct + "%" : "no limit") + row("Contracts", (R.allowedContracts || []).length ? R.allowedContracts.length + " allowed" : "any") + row("Blocked tokens", (R.blockedTokens || []).length) + row("Unlimited approvals", esc(R.unlimitedApprovals)) + row("Unpriced outflow", esc(R.unpricedOutflow))
+    : row("Law", "none sealed yet") + row("Default", "warn on risk") + row("Spent today", usd(sp));
+  // keys + gate
+  $("#g-st").className = "gst" + (fr ? " fz" : ""); $("#g-b").textContent = fr ? "Frozen" : "Open";
+  $("#g-n").textContent = !on ? "Connect first" : fr ? "Every key cut since " + hm(fr.at) : act.length + " key" + (act.length === 1 ? "" : "s") + " active";
+  $("#f-btn").textContent = fr ? "Unfreeze with signature" : "Freeze every agent"; $("#f-btn").className = "btn " + (fr ? "e" : "r");
+  $("#k-list").innerHTML = !on ? `<li class="empty">Connect your wallet to see your agent keys.</li>` : keys.length ? keys.map((k) => `<li class="${k.revoked ? "off" : ""}"><div style="min-width:0"><b>${esc(k.name)}</b><small>eph_…${esc(k.id)} · ${k.uses} calls · ${k.lastUsed ? "used " + ago(k.lastUsed) : "never used"}${k.revoked ? " · revoked" : ""}</small></div>${k.revoked ? "" : `<button class="btn r sm" data-rv="${esc(k.id)}">Revoke</button>`}</li>`).join("") : `<li class="empty">No keys forged yet.</li>`;
+  $$("[data-rv]").forEach((b) => (b.onclick = async () => {
+    if (!confirm("Revoke this key? The agent using it is cut immediately.")) return;
+    b.disabled = true;
+    try { await api("/api/keys/" + b.dataset.rv, { method: "DELETE" }); await refreshMe(); say("#k-msg", "Key revoked", "ok"); } catch (e) { say("#k-msg", niceErr(e), "err"); b.disabled = false; }
+  }));
+  paintVault();
+  // record
+  $("#rc-t").innerHTML = !on ? `<tr class="empty"><td colspan="6">Connect your wallet to read your record.</td></tr>` : log.length ? log.map((e) => rowHtml(e, true)).join("") : `<tr class="empty"><td colspan="6">No verdicts yet.</td></tr>`;
+}
+
+/* ---------- vault */
+async function vaultTx(tx, msgId, label) { say(msgId, "Confirm in your wallet…"); const h = await sendTx(tx); say(msgId, label + " sent. Confirming on Elysium…"); return { h, r: await waitReceipt(h) }; }
+async function vaultAct(tx, msgId, label) { if (!(await needSession())) return; try { await vaultTx(tx, msgId, label); say(msgId, label + " confirmed", "ok"); await refreshMe(); } catch (e) { say(msgId, niceErr(e), "err"); } }
+function paintVault() {
+  const box = $("#v-body"), list = $("#va-list"), v = vault();
+  $("#t-from").classList.toggle("hide", !(v && v.valid));
+  if (!S.session) { box.innerHTML = `<p class="s" style="margin-top:12px">Connect your wallet to open or manage a vault.</p>`; list.innerHTML = `<li class="empty">Connect your wallet first.</li>`; return; }
+  if (!v) {
+    box.innerHTML = `<p class="s" style="margin-top:8px">Open a vault owned by your wallet. One transaction on Elysium, around 1.1M gas. Then deposit only what your agents may use.</p><div class="row" style="margin-top:12px"><button class="btn e" id="v-new">Open a vault</button></div><p class="s" style="margin-top:18px">Already have one?</p><div class="row"><input class="in" id="v-link" placeholder="0x… vault address" spellcheck="false"><button class="btn g" id="v-linkb">Link</button></div>`;
+    $("#v-new").onclick = openVault; $("#v-linkb").onclick = () => linkVault($("#v-link").value.trim());
+    list.innerHTML = `<li class="empty">Open a vault first.</li>`; return;
+  }
+  if (!v.valid) { box.innerHTML = `<p class="s" style="color:var(--bl)">${esc(v.reason || "Vault unreadable")}</p><button class="btn g sm" id="v-unl">Unlink</button>`; $("#v-unl").onclick = async () => { try { await api("/api/account", { method: "DELETE" }); await refreshMe(); } catch (e) { say("#v-msg", niceErr(e), "err"); } }; return; }
+  const g = S.me.guard;
+  box.innerHTML = `<dl class="kv" style="margin-top:10px"><dt>Address</dt><dd>${esc(short(v.address))} · <a href="${CHAIN.explorer}/address/${esc(v.address)}" target="_blank" rel="noopener">explorer</a> · <a href="#" id="v-cp">copy</a></dd><dt>Balance</dt><dd>${fromWei(v.balance)} HYPE</dd><dt>Permits used</dt><dd>${esc(v.nonce)}</dd><dt>Agents</dt><dd style="color:${v.agentsFrozen ? "var(--bl)" : "var(--em)"}">${v.agentsFrozen ? "Frozen on chain" : "Active"}</dd><dt>Ephoris seal</dt><dd style="color:${v.signerMatch ? "var(--em)" : "var(--bl)"}">${v.signerMatch ? "Trusted · " + esc(short(g.signer)) : "Not trusted yet"}</dd></dl>
+    ${v.signerMatch ? "" : `<div class="row" style="margin-top:12px"><button class="btn e sm" id="v-trust">Trust the Ephoris seal</button></div>`}
+    <div class="row" style="margin-top:14px"><input class="in" id="v-dep" placeholder="HYPE to deposit" inputmode="decimal"><button class="btn e" id="v-depb">Deposit</button></div>
+    <div class="row" style="margin-top:10px"><input class="in" id="v-wd" placeholder="HYPE to withdraw" inputmode="decimal"><button class="btn g" id="v-wdb">Withdraw to my wallet</button></div>`;
+  $("#v-cp").onclick = (e) => { e.preventDefault(); copy(v.address, "Vault address copied"); };
+  if ($("#v-trust")) $("#v-trust").onclick = () => vaultAct({ to: v.address, data: ENC.setEphor(g.signer) }, "#v-msg", "Seal trusted");
+  const amt = (id) => { let w; try { w = toWei($(id).value); } catch (e) { say("#v-msg", e.message, "err"); return null; } if (w === "0") { say("#v-msg", "Enter an amount", "err"); return null; } return w; };
+  $("#v-depb").onclick = () => { const w = amt("#v-dep"); if (w) vaultAct({ to: v.address, value: w, data: "0x" }, "#v-msg", "Deposit"); };
+  $("#v-wdb").onclick = () => { const w = amt("#v-wd"); if (w) vaultAct({ to: v.address, data: ENC.ownerExecute(S.wallet, w) }, "#v-msg", "Withdrawal"); };
+  $("#va-frz").textContent = v.agentsFrozen ? "Unfreeze agents" : "Freeze agents on chain"; $("#va-frz").className = "btn " + (v.agentsFrozen ? "e" : "r");
+  const ag = v.agents || [];
+  list.innerHTML = ag.length ? ag.map((a) => `<li class="${a.active ? "" : "off"}"><div style="min-width:0"><b>${esc(a.name)}</b><small>${esc(a.address)} · ${a.active ? "allowed" : "removed"}</small></div>${a.active ? `<button class="btn r sm" data-va="${esc(a.address)}">Remove</button>` : `<button class="btn g sm" data-vr="${esc(a.address)}" data-vn="${esc(a.name)}">Allow</button>`}</li>`).join("") : `<li class="empty">No agent allowed yet.</li>`;
+  $$("[data-va]").forEach((b) => (b.onclick = () => vaultAct({ to: v.address, data: ENC.setAgent(b.dataset.va, false) }, "#va-msg", "Agent removed")));
+  $$("[data-vr]").forEach((b) => (b.onclick = () => addAgent(b.dataset.vr, b.dataset.vn)));
+}
+async function openVault() {
+  if (!(await needSession())) return;
+  const b = $("#v-new"); b.disabled = true;
+  try { const g = await api("/api/guard"); const { r } = await vaultTx({ data: g.bytecode + W32(S.wallet) + W32(g.signer), value: "0" }, "#v-msg", "Vault"); if (!r.contractAddress) throw new Error("No contract address in receipt"); await linkVault(r.contractAddress); }
+  catch (e) { say("#v-msg", niceErr(e), "err"); b.disabled = false; }
+}
+async function linkVault(addr) {
+  if (!isAddr(addr)) return say("#v-msg", "Enter a valid vault address", "err");
+  if (!(await needSession())) return;
+  try { await post("/api/account", { account: addr }); await refreshMe(); say("#v-msg", "Vault linked. Deposit what your agents may use.", "ok"); } catch (e) { say("#v-msg", niceErr(e), "err"); }
+}
+async function addAgent(addr, name) {
+  const v = vault();
+  if (!(await needSession())) return;
+  if (!v || !v.valid) return say("#va-msg", "Open a vault first", "err");
+  if (!isAddr(addr)) return say("#va-msg", "Enter the agent's 0x address", "err");
+  if (lc(addr) === lc(S.wallet)) return say("#va-msg", "Use a separate address for the agent, not your own wallet", "err");
+  try { await vaultTx({ to: v.address, data: ENC.setAgent(addr, true) }, "#va-msg", "Agent"); await post("/api/account/agents", { agent: addr, name: name || "agent" }); $("#va-addr").value = ""; $("#va-name").value = ""; await refreshMe(); say("#va-msg", "Agent allowed", "ok"); }
+  catch (e) { say("#va-msg", niceErr(e), "err"); }
+}
+$("#va-add").onclick = () => addAgent($("#va-addr").value.trim(), $("#va-name").value.trim());
+$("#va-frz").onclick = () => { const v = vault(); if (!v || !v.valid) return say("#va-msg", "Open a vault first", "err"); vaultAct({ to: v.address, data: ENC.freezeAgents(!v.agentsFrozen) }, "#va-msg", v.agentsFrozen ? "Agents unfrozen" : "Agents frozen on chain"); };
+
+/* ---------- law */
+const lines = (s) => s.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
+const numOrNull = (s) => { s = String(s).trim().replace(/,/g, "."); if (s === "") return null; const n = Number(s); if (!Number.isFinite(n) || n < 0) throw new Error("Limits must be positive numbers"); return n; };
+$("#r-save").onclick = async () => {
+  let rules;
+  try {
+    rules = { maxTxUsd: numOrNull($("#r-tx").value), maxDayUsd: numOrNull($("#r-day").value), maxSlippagePct: numOrNull($("#r-slip").value), allowedContracts: lines($("#r-allow").value), blockedTokens: lines($("#r-blockt").value), unlimitedApprovals: $("#r-appr").value, unpricedOutflow: $("#r-unp").value };
+    for (const a of [...rules.allowedContracts, ...rules.blockedTokens]) if (!isAddr(a)) throw new Error("Bad address: " + a);
+    if (rules.maxSlippagePct != null && rules.maxSlippagePct > 100) throw new Error("Slippage is a percent between 0 and 100");
+  } catch (e) { return say("#r-msg", e.message, "err"); }
+  if (!(await needSession())) return;
+  const b = $("#r-save"); b.disabled = true; say("#r-msg", "Sign the law in your wallet…");
+  try { const payload = JSON.stringify(rules); const sg = await signAction("Set rules", payload); await post("/api/rules", { message: sg.message, signature: sg.signature, payload }); await refreshMe(); say("#r-msg", "Law sealed. Every agent now answers to it.", "ok"); }
+  catch (e) { say("#r-msg", niceErr(e), "err"); }
+  b.disabled = false;
+};
+
+/* ---------- keys + freeze */
+$("#k-new").onclick = async () => {
+  const name = $("#k-name").value.trim() || "agent";
+  if (!(await needSession())) return;
+  const b = $("#k-new"); b.disabled = true;
+  try {
+    const r = await post("/api/keys", { name });
+    $("#k-show").innerHTML = `<div class="newkey"><span>Copy it now, it will not be shown again</span><code>${esc(r.key)}</code><button class="btn g sm" id="k-cp">Copy key</button></div>`;
+    $("#k-cp").onclick = () => copy(r.key, "Key copied");
+    $("#k-name").value = ""; await refreshMe(); fillDocs(r.key);
+  } catch (e) { say("#k-msg", niceErr(e), "err"); }
+  b.disabled = false;
+};
+async function toggleFreeze(msgId) {
+  if (!(await needSession())) return;
+  try {
+    if (S.me && S.me.frozen) { say(msgId, "Sign to reopen the gate…"); const sg = await signAction("Unfreeze"); await post("/api/unfreeze", { message: sg.message, signature: sg.signature }); say(msgId, "Gate reopened", "ok"); }
+    else { await post("/api/freeze", {}); say(msgId, "Frozen. Every agent key is cut.", "ok"); }
+    await refreshMe();
+  } catch (e) { say(msgId, niceErr(e), "err"); }
+}
+$("#f-btn").onclick = () => toggleFreeze("#f-msg");
+$("#ov-frz").onclick = async () => { await toggleFreeze("#f-msg"); toast(S.me && S.me.frozen ? "Every agent key is cut" : "Gate open"); };
+
+/* ---------- trial */
+$("#t-go").onclick = async () => {
+  const to = $("#t-to").value.trim(), out = $("#t-out");
+  if (!isAddr(to)) return say("#t-msg", "Enter a valid 0x address", "err");
+  let value; try { value = toWei($("#t-val").value); } catch (e) { return say("#t-msg", e.message, "err"); }
+  const data = $("#t-data").value.trim() || "0x";
+  if (!/^0x([0-9a-fA-F]{2})*$/.test(data)) return say("#t-msg", "Calldata must be hex starting with 0x", "err");
+  if (!(await needSession())) return;
+  const b = $("#t-go"); b.disabled = true; say("#t-msg", "Simulating on Elysium…");
+  try {
+    const v = vault(), useV = v && v.valid && ($("input[name=tfrom]:checked") || {}).value !== "wallet";
+    const rec = await post("/api/check", { tx: { from: useV ? v.address : S.wallet, to, data, value }, intent: $("#t-int").value.trim() || null });
+    say("#t-msg", ""); out.innerHTML = ""; out.appendChild(verdictCard(rec, { sign: true })); refreshMe().catch(() => {});
+  } catch (e) { say("#t-msg", niceErr(e), "err"); }
+  b.disabled = false;
+};
+
+/* ---------- oracle */
+function bubble(cls, html) { const d = document.createElement("div"); d.className = "bub " + cls; d.innerHTML = html; $("#chat").appendChild(d); $("#chat").scrollTop = 1e9; return d; }
+bubble("a", "<i>Oracle</i>Tell me what you want to do on Elysium. I draft the transaction, Ephoris judges it against your law, and you decide.");
+async function ask() {
+  const q = $("#o-in").value.trim(); if (!q) return;
+  if (!(await needSession())) return;
+  $("#o-in").value = ""; bubble("u", esc(q));
+  const ty = document.createElement("div"); ty.className = "typing"; ty.textContent = "Drafting and judging…"; $("#chat").appendChild(ty); $("#chat").scrollTop = 1e9;
+  const b = $("#o-go"); b.disabled = true;
+  try {
+    const r = await post("/api/agent", { message: q, history: S.history.slice(-8) });
+    ty.remove(); S.history.push({ role: "user", content: q }, { role: "assistant", content: r.reply || "" });
+    bubble("a", `<i>Oracle</i>${esc(r.reply || "")}${r.error ? `<br><span class="s">${esc(r.error)}</span>` : ""}${r.label ? `<br><span class="s">${esc(r.label)}</span>` : ""}`);
+    if (r.check) { const c = verdictCard(r.check, { sign: true }); c.style.maxWidth = "640px"; $("#chat").appendChild(c); $("#chat").scrollTop = 1e9; refreshMe().catch(() => {}); }
+  } catch (e) { ty.remove(); bubble("a", `<i>Oracle</i><span style="color:var(--bl)">${esc(niceErr(e))}</span>`); }
+  b.disabled = false;
+}
+$("#o-go").onclick = ask;
+$("#o-in").addEventListener("keydown", (e) => e.key === "Enter" && ask());
+$("#chips").innerHTML = [["Send 0.05 HYPE to ", "Send 0.05 HYPE"], ["Revoke USDC approval for spender ", "Revoke an approval"], ["Approve 50 USDC for spender ", "Approve 50 USDC, not unlimited"]].map(([v, t]) => `<button data-p="${esc(v)}">${esc(t)}</button>`).join("");
+$$("#chips button").forEach((b) => (b.onclick = () => { $("#o-in").value = b.dataset.p; $("#o-in").focus(); }));
+
+/* ---------- record */
+async function readWallet() {
+  const a = $("#w-addr").value.trim(), out = $("#w-out");
+  if (!isAddr(a)) return say("#w-msg", "Enter a valid 0x wallet", "err");
+  say("#w-msg", "Reading the record…"); out.innerHTML = "";
+  try {
+    const r = await api("/v1/log/" + a), R = r.rules && r.rules.rules;
+    say("#w-msg", "");
+    out.innerHTML = `<dl class="kv" style="margin-top:12px"><dt>Wallet</dt><dd>${esc(short(r.wallet))}</dd><dt>Gate</dt><dd>${r.frozen ? "frozen" : "open"}</dd><dt>Law</dt><dd>${R ? "sealed " + new Date(r.rules.updated).toLocaleDateString() : "none"}</dd><dt>Spent today</dt><dd>${usd(r.spentTodayUsd)}</dd><dt>Verdicts</dt><dd>${(r.entries || []).length}</dd></dl>`
+      + `<ul class="list">${(r.entries || []).slice(0, 12).map((e) => `<li><div style="min-width:0"><b><span class="dot d-${esc(e.verdict)}"></span>${esc(e.verdict)}</b><small>${esc(e.summary || (e.reasons || [])[0] || "")} · ${ago(e.at)}</small></div></li>`).join("") || '<li class="empty">No verdicts yet for this wallet.</li>'}</ul>`;
+  } catch (e) { say("#w-msg", niceErr(e), "err"); }
+}
+$("#w-go").onclick = readWallet;
+$("#w-addr").addEventListener("keydown", (e) => e.key === "Enter" && readWallet());
+
+/* ---------- docs */
+const DOCS = {};
+let curDoc = "Check";
+function fillDocs(key) {
+  const K = key || "eph_your_key", O = location.origin;
+  DOCS["Check"] = `curl ${O}/v1/check \\
+  -H "authorization: Bearer ${K}" \\
+  -H "content-type: application/json" \\
+  -d '{ "tx": { "to": "0x…", "value": "50000000000000000", "data": "0x" },
+        "intent": "Pay 0.05 HYPE" }'`;
+  DOCS["Answer"] = `{
+  "id": "…", "verdict": "OK",          // OK, WARN or BLOCK
+  "summary": "Sends 0.05 HYPE to 0x…",
+  "reasons": [], "passed": ["Max per transaction"],
+  "changes": [{ "symbol": "HYPE", "amount": "-0.05", "usd": -3.1 }],
+  "seal": { "signer": "0x…", "signature": "0x…" },   // EIP-712
+  "permit": { "issued": true, "execute": { "to": "0xVault…", "data": "0x…" } }
+}`;
+  DOCS["Permit"] = `// With a vault: on OK, send permit.execute from the agent
+// address the owner allowed. Without it, the vault refuses.
+const rec = await check(tx);
+if (rec.verdict !== "OK" || !rec.permit.issued) stop(rec.reasons);
+const hash = await agent.sendTransaction(rec.permit.execute);
+await report(rec.id, hash);`;
+  DOCS["Report"] = `curl ${O}/v1/report \\
+  -H "authorization: Bearer ${K}" \\
+  -H "content-type: application/json" \\
+  -d '{ "checkId": "…", "txHash": "0x…" }'`;
+  DOCS["MCP"] = `claude mcp add --transport http ephoris ${O}/mcp \\
+  --header "Authorization: Bearer ${K}"
+
+// tools: ephoris_check, ephoris_account, ephoris_rules, ephoris_report`;
+  showDoc(curDoc);
+}
+function showDoc(t) { curDoc = t; $("#code").textContent = DOCS[t]; $$("#dtabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); }
+$("#dtabs").innerHTML = ["Check", "Answer", "Permit", "Report", "MCP"].map((t) => `<button data-t="${t}">${t}</button>`).join("");
+$$("#dtabs button").forEach((b) => (b.onclick = () => showDoc(b.dataset.t)));
+$("#d-cp").onclick = () => copy($("#code").textContent, "Snippet copied");
+$("#eps").innerHTML = [["POST", "/v1/check", "Simulate and judge"], ["POST", "/v1/report", "Report the sent hash"], ["GET", "/v1/account", "The vault and its permit nonce"], ["GET", "/v1/rules", "The owner's law"], ["POST", "/v1/verify", "Verify a sealed verdict"], ["GET", "/v1/log/:wallet", "Public record of a wallet"], ["POST", "/mcp", "MCP over HTTP"]]
+  .map(([m, p, d]) => `<dt>${m}</dt><dd><b style="font-weight:400">${p}</b><br><span class="s">${d}</span></dd>`).join("");
+fillDocs();
+
+/* ---------- nav */
+const SECS = [["overview", "Overview"], ["law", "Law"], ["keys", "Keys"], ["vault", "Vault"], ["trial", "Trial"], ["oracle", "Oracle"], ["record", "Record"], ["docs", "Docs"]];
+$("#tabs").innerHTML = SECS.map(([id, t]) => `<a href="#${id}" data-s="${id}">${t}</a>`).join("");
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { $$("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.s === e.target.id)); const a = $(`#tabs a[data-s="${e.target.id}"]`); if (a) { const n = $("#tabs"); if (n.scrollWidth > n.clientWidth + 2) n.scrollTo({ left: a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: "instant" }); } } }), { rootMargin: "-40% 0px -55% 0px" });
+SECS.forEach(([id]) => io.observe(document.getElementById(id)));
+/* ---------- smooth scroll (same engine as the site: one scroller, no fight with native smooth scrolling) */
+let lenis = null;
+if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  try { lenis = new Lenis({ lerp: 0.1, allowNestedScroll: true }); const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } catch (e) { lenis = null; }
+}
+const pad = () => parseInt(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+const goTo = (id) => { const el = document.getElementById(id); if (!el) return; if (lenis) lenis.scrollTo(el); /* Lenis already honors scroll-padding-top */ else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - pad(), behavior: "smooth" }); };
+$$("#tabs a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); goTo(a.dataset.s); history.replaceState(null, "", "#" + a.dataset.s); }));
+$("#connect").onclick = () => (S.session ? disconnect() : connect());
+
+/* ---------- boot */
+(async () => {
+  const saved = LS.get("ephoris");
+  if (saved && saved.session) {
+    S.session = saved.session; S.wallet = saved.wallet; S.rdns = saved.rdns;
+    try { await refreshMe(); } catch { localLogout(); }
+  }
+  paint();
+  setInterval(() => { if (S.session && document.visibilityState === "visible") refreshMe().catch(() => {}); }, 30000);
+})();
+</script>
+</body>
+</html>
