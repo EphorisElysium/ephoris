@@ -1,0 +1,5 @@
+# Local development (npx wrangler dev). Copy to .dev.vars, never commit the real file.
+# Elysium RPC that serves debug_traceCall (the public RPC does not). Alchemy supports Elysium.
+RPC_URL=https://elysium-mainnet.g.alchemy.com/v2/YOUR_KEY
+# Optional: Groq API key for the Oracle (built-in agent in the app).
+GROQ_API_KEY=
