@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+.secrets/
+.deploy.log
+.site-url
+status.json
+*.log
+.DS_Store
+.ci/
