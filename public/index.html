@@ -676,7 +676,6 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
   <div class="sp"></div>
   <a class="ic" id="xbtn" href="#" target="_blank" rel="noopener" aria-label="EPHORIS on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
   <a class="pill" id="appbtn" href="/app/">Open app</a>
-  <button class="pill" id="connect"><span>Connect<span class="full"> wallet</span></span></button>
   <button class="ic" id="menu" aria-label="Menu"><div><span></span><span></span></div></button>
 </header>
 
@@ -778,19 +777,17 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
           <h3 class="hh" data-r style="--d:1">Simulated,<br><em>never guessed.</em></h3>
           <p class="lead" data-r style="--d:2">An agent hands Ephoris a raw transaction. Ephoris replays it against live Elysium state and reads every token that would move, every approval it would grant and every contract it would touch. Then your law speaks.</p>
         </div>
-        <div class="card" data-r style="--d:2" id="trial">
-          <h4>Put a transaction on trial</h4>
-          <p class="hint">Real simulation on Elysium mainnet. Your wallet only signs if you choose to.</p>
-          <div class="g2">
-            <label class="f"><span>To</span><input class="in" id="t-to" placeholder="0x… address or contract" autocomplete="off" spellcheck="false"></label>
-            <label class="f"><span>Value (HYPE)</span><input class="in" id="t-val" placeholder="0" inputmode="decimal"></label>
-          </div>
-          <label class="f"><span>Calldata (optional)</span><textarea class="in" id="t-data" placeholder="0x" spellcheck="false"></textarea></label>
-          <label class="f"><span>Intent</span><input class="in" id="t-int" placeholder="What should this do?"></label>
-          <div class="vfrom hide" id="t-from"><label><input type="radio" name="tfrom" value="vault" checked>From my vault</label><label><input type="radio" name="tfrom" value="wallet">From my wallet</label></div>
-          <div class="acts"><button class="pill em" id="t-go">Simulate and judge</button></div>
-          <div class="msg" id="t-msg"></div>
-          <div id="t-out"></div>
+        <div class="card" data-r style="--d:2">
+          <h4>What Ephoris reads</h4>
+          <p class="hint">Before your law speaks, the trial lays the transaction bare.</p>
+          <dl class="kv" style="margin-top:14px">
+            <dt>Tokens</dt><dd>Every token in and out, priced in USD</dd>
+            <dt>Approvals</dt><dd>Every allowance, flagged when unlimited</dd>
+            <dt>Contracts</dt><dd>Every contract it would touch</dd>
+            <dt>Swaps</dt><dd>The route's own minimum output</dd>
+            <dt>Outcome</dt><dd>Whether the call reverts on Elysium</dd>
+          </dl>
+          <div class="acts"><a class="pill em" href="/app/#trial">Put one on trial</a></div>
         </div>
       </div>
       <div class="vds">
@@ -833,28 +830,23 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
       <div class="card" data-r>
         <div class="lawc">
           <div>
-            <h4>Seal your law</h4>
-            <p class="hint">Leave a field empty for no limit. Sealing asks one signature, no gas.</p>
-            <div class="g2">
-              <label class="f"><span>Max per transaction (USD)</span><input class="in" id="r-tx" placeholder="no limit" inputmode="decimal"></label>
-              <label class="f"><span>Max per day (USD)</span><input class="in" id="r-day" placeholder="no limit" inputmode="decimal"></label>
-            </div>
-            <div class="g2">
-              <label class="f"><span>Allowed contracts (one per line)</span><textarea class="in" id="r-allow" spellcheck="false" placeholder="empty = any contract"></textarea></label>
-              <label class="f"><span>Blocked tokens (one per line)</span><textarea class="in" id="r-blockt" spellcheck="false" placeholder="0x…"></textarea></label>
-            </div>
-            <div class="g3">
-              <label class="f"><span>Max slippage %</span><input class="in" id="r-slip" placeholder="no limit" inputmode="decimal"></label>
-              <label class="f"><span>Unlimited approvals</span><select class="in" id="r-appr"><option value="warn">Warn</option><option value="block">Block</option></select></label>
-              <label class="f"><span>Unpriced outflow</span><select class="in" id="r-unp"><option value="warn">Warn</option><option value="block">Block</option></select></label>
-            </div>
-            <div class="acts"><button class="pill em" id="r-save">Seal the law</button></div>
-            <div class="msg" id="r-msg"></div>
+            <h4>Seven rules, one signature</h4>
+            <p class="hint">Leave a rule empty and it does not bind. Fill it and every agent answers to it from the next check.</p>
+            <dl class="kv" style="margin-top:14px">
+              <dt>Max per transaction</dt><dd>in USD</dd>
+              <dt>Max per day</dt><dd>in USD</dd>
+              <dt>Allowed contracts</dt><dd>empty means any</dd>
+              <dt>Blocked tokens</dt><dd>by address</dd>
+              <dt>Max slippage</dt><dd>in %</dd>
+              <dt>Unlimited approvals</dt><dd>warn or block</dd>
+              <dt>Unpriced outflow</dt><dd>warn or block</dd>
+            </dl>
           </div>
           <div class="side">
-            <h5>Current law</h5>
-            <dl class="kv" id="r-cur"></dl>
+            <h5>How it is sealed</h5>
+            <p class="lead" style="font-size:17px;margin:0">One signature from your wallet, no gas. Agents can read the law, none can change it. Rewrite it any time and the next check reads the new one.</p>
             <p class="note" style="margin:14px 0 0">USD values use live HYPE prices from Hyperliquid and $1 for stablecoins. Tokens without a price fall under the unpriced outflow rule.</p>
+            <div class="acts"><a class="pill em" href="/app/#law">Write your law</a></div>
           </div>
         </div>
       </div>
@@ -893,18 +885,20 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
       <div class="gap"></div>
       <div class="two">
         <div class="card" data-r>
-          <h4>Agent keys</h4>
-          <p class="hint">Forge one key per agent, then paste it in the Scribe below.</p>
-          <div class="forge"><input class="in" id="k-name" placeholder="Name this agent" maxlength="40"><button class="pill em" id="k-new">Forge key</button></div>
-          <div id="k-show"></div>
-          <ul class="keys" id="k-list"></ul>
-          <div class="msg" id="k-msg"></div>
+          <h4>The life of a key</h4>
+          <p class="hint">One key per agent, forged in the app.</p>
+          <dl class="kv" style="margin-top:14px">
+            <dt>Forged</dt><dd>Named, shown once, stored as a hash</dd>
+            <dt>Bound</dt><dd>To your wallet and your law</dd>
+            <dt>Revoked</dt><dd>One agent cut, the others keep working</dd>
+            <dt>Frozen</dt><dd>Every key refused with HTTP 423</dd>
+          </dl>
+          <div class="acts"><a class="pill em" href="/app/#keys">Forge a key</a></div>
         </div>
-        <div class="card frz" data-r style="--d:1">
-          <h4>The gate</h4>
-          <div class="gst" id="f-ring"><div class="k">State</div><b id="f-state">Open</b><div class="n" id="f-note">Connect first</div></div>
-          <button class="pill red" id="f-btn">Freeze every agent</button>
-          <div class="msg" id="f-msg"></div>
+        <div class="card" data-r style="--d:1">
+          <h4>One hand on the gate</h4>
+          <p class="lead" style="font-size:17px;margin:14px 0 0">A single click freezes every agent at once. No key gets a verdict while the gate is shut, and only a signature from your wallet opens it again.</p>
+          <div class="acts"><a class="pill red" href="/app/#keys">Open the gate</a></div>
         </div>
       </div>
       <div class="split vault-h">
@@ -914,23 +908,32 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
         </div>
         <div class="feats" style="grid-template-columns:1fr;margin:0">
           <div class="feat" data-r style="--d:1"><h4>Enforced on Elysium</h4><p>The vault contract checks the Ephoris signature itself. No OK, no move. A key in the wrong hands cannot skip it.</p></div>
-          <div class="feat" data-r style="--d:2"><h4>Yours, always</h4><p>Ephoris never holds the funds. If Ephoris goes dark, you still withdraw everything in one transaction.</p></div>
+          <div class="feat" data-r style="--d:2"><h4>Yours, always</h4><p>Ephoris never holds the funds. If Ephoris goes dark, you still withdraw everything yourself, no permit needed.</p></div>
         </div>
       </div>
       <div class="gap"></div>
       <div class="two">
         <div class="card" data-r>
-          <h4>Your vault</h4>
-          <div id="v-body"><p class="note">Connect your wallet to open or manage a vault.</p></div>
-          <div class="msg" id="v-msg"></div>
+          <h4>How a vault call moves</h4>
+          <p class="hint">Your agent never holds the funds, it asks for them.</p>
+          <dl class="kv" style="margin-top:14px">
+            <dt>I. The agent asks</dt><dd>Its key requests a verdict</dd>
+            <dt>II. Verdict OK</dt><dd>Ephoris signs a permit</dd>
+            <dt>III. The permit</dt><dd>One call, one use, ten minutes</dd>
+            <dt>IV. The vault</dt><dd>Checks the signature on chain, then executes</dd>
+          </dl>
+          <div class="acts"><a class="pill em" href="/app/#vault">Open your vault</a></div>
         </div>
         <div class="card" data-r style="--d:1">
-          <h4>Agents of the vault</h4>
-          <p class="hint">Allow the address your agent signs with. It also needs an Ephoris key from the Gate above to ask for permits.</p>
-          <div class="g2" style="margin-top:14px"><input class="in" id="va-name" placeholder="Agent name" maxlength="40"><input class="in" id="va-addr" placeholder="0x… agent address" spellcheck="false" autocomplete="off"></div>
-          <div class="vflow"><button class="pill em" id="va-add">Allow agent</button><button class="pill red" id="va-frz">Freeze agents on chain</button></div>
-          <ul class="keys" id="va-list"></ul>
-          <div class="msg" id="va-msg"></div>
+          <h4>Your master hand</h4>
+          <p class="hint">As the owner you never need a permit.</p>
+          <dl class="kv" style="margin-top:14px">
+            <dt>Withdraw</dt><dd>HYPE or any token, any time</dd>
+            <dt>Call</dt><dd>Any contract, directly</dd>
+            <dt>Remove</dt><dd>Any agent of the vault</dd>
+            <dt>Freeze</dt><dd>Every agent, on chain</dd>
+          </dl>
+          <div class="acts"><a class="pill" href="/contracts/EphorisAccount.sol" target="_blank" rel="noopener">Read the contract</a></div>
         </div>
       </div>
     </div>
@@ -970,11 +973,14 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
           <ul class="feed" id="feed" data-lenis-prevent><li class="empty">The record is empty. The first verdict will be carved here.</li></ul>
         </div>
         <div class="card" data-r style="--d:1">
-          <h4>Read a wallet</h4>
-          <p class="hint">Its law, its gate and every verdict it received.</p>
-          <div class="ask"><input class="in" id="w-addr" placeholder="0x… wallet" spellcheck="false"><button class="pill" id="w-go">Read</button></div>
-          <div class="msg" id="w-msg"></div>
-          <div id="w-out"></div>
+          <h4>Read any wallet</h4>
+          <p class="hint">The record is public, wallet by wallet. Anyone can read it.</p>
+          <dl class="kv" style="margin-top:14px">
+            <dt>Law</dt><dd>The rules it sealed</dd>
+            <dt>Gate</dt><dd>Open or frozen</dd>
+            <dt>Verdicts</dt><dd>Every one, with its reasons</dd>
+          </dl>
+          <div class="acts"><a class="pill em" href="/app/#record">Read a wallet</a></div>
         </div>
       </div>
       <h4 class="sub-h" data-r>What every verdict <em>carries.</em></h4>
@@ -1009,10 +1015,17 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
         <h3 class="hh" data-r style="--d:1">It proposes.<br><em>The law decides.</em></h3>
         <p class="lead" data-r style="--d:2">Send HYPE, send a token, revoke an approval or call a contract. The oracle never signs. Every draft goes through the same judgment as any other agent.</p>
       </div>
-      <div class="card chatc" data-r style="--d:1" id="oracle-chat">
-        <div class="chat" id="chat" data-lenis-prevent><div class="bub a"><i>Oracle</i>Tell me what to do on Elysium. Send HYPE, send a token, revoke an approval or call a contract. I never sign, I only propose.</div></div>
-        <div class="prompt"><input id="o-in" placeholder="Send 0.1 HYPE to 0x…" autocomplete="off"><button class="send" id="o-go" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
-        <div class="hints"><button data-h="Send 0.05 HYPE to ">Send HYPE</button><button data-h="Send 10 USDC to ">Send a token</button><button data-h="Revoke USDC approval for spender ">Revoke an approval</button></div>
+      <div class="card" data-r style="--d:1">
+        <h4>What the oracle drafts</h4>
+        <p class="hint">Plain words in, one transaction out. It never signs.</p>
+        <dl class="kv" style="margin-top:14px">
+          <dt>Send HYPE</dt><dd>To any address</dd>
+          <dt>Send a token</dt><dd>Any token transfer</dd>
+          <dt>Revoke</dt><dd>An approval you granted</dd>
+          <dt>Call</dt><dd>Any contract</dd>
+        </dl>
+        <p class="note" style="margin:14px 0 0">Every draft is simulated and judged against your law like any other agent. Your wallet signs only if you choose to.</p>
+        <div class="acts"><a class="pill em" href="/app/#oracle">Ask the oracle</a></div>
       </div>
     </div>
   </div>
@@ -1039,7 +1052,7 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
         <div>
           <div class="lab" data-r><b>VII</b><span>The Scribe</span></div>
           <h3 class="hh" data-r style="--d:1">Wire any agent<br><em>in two lines.</em></h3>
-          <p class="lead" data-r style="--d:2">Claude, Grok or your own bot. Forge a key at the Gate, paste it here, and every transaction your agent proposes comes back with a verdict.</p>
+          <p class="lead" data-r style="--d:2">Claude, Grok or your own bot. Forge a key in the app, paste it here, and every transaction your agent proposes comes back with a verdict.</p>
           <ul class="eps" id="eps" data-r style="--d:3"></ul>
         </div>
         <div class="code" data-r style="--d:1">
@@ -1050,7 +1063,7 @@ footer{margin-top:-24vh;padding-top:calc(clamp(90px,14vh,160px) + 24vh);-webkit-
       <h3 class="hh" data-r style="margin-top:clamp(100px,15vh,170px)">Questions,<br><em>answered.</em></h3>
       <div class="faq">
         <div data-r><h5>Does Ephoris hold my funds or my keys?</h5><p>No. Ephoris never holds funds and never signs for your wallet. In a vault, its signature can only approve a call your agent already asked for. It cannot move anything on its own.</p></div>
-        <div data-r style="--d:1"><h5>What does my agent need?</h5><p>One HTTP call before it signs, or the MCP server if it speaks MCP. A key forged at the Gate binds the agent to your wallet and to your law.</p></div>
+        <div data-r style="--d:1"><h5>What does my agent need?</h5><p>One HTTP call before it signs, or the MCP server if it speaks MCP. A key forged in the app binds the agent to your wallet and to your law.</p></div>
         <div data-r><h5>Where does my law live?</h5><p>On Ephoris, bound to your wallet. Agents can read it, none can change it. Rewriting it takes one signature from your wallet, with no gas.</p></div>
         <div data-r style="--d:1"><h5>Can an agent skip the check?</h5><p>Not from a vault. The vault contract refuses any agent call without a permit Ephoris signed for a verdict OK. From a plain wallet, Ephoris guards what is wired through it.</p></div>
         <div data-r><h5>What happens when the gate is frozen?</h5><p>Every key gets HTTP 423 and no verdict. A well wired agent stops right there. Only a signature from your wallet reopens the gate.</p></div>
@@ -1106,7 +1119,7 @@ const SECS = [
 ];
 
 /* ---------- utils */
-const $ = (s, r = document) => r.querySelector(s);
+const $ = (s, r = document) => r.querySelector(s) || (r === document && /^#[\w-]+$/.test(s) ? document.createElement("div") : null);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lc = (a) => String(a || "").toLowerCase();
 const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(String(a || "").trim());
