@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://ephoris.tech"><img alt="Website" src="https://img.shields.io/badge/site-ephoris.tech-127a4c?style=flat-square"></a>
   <a href="https://x.com/EphorisElysium"><img alt="X" src="https://img.shields.io/badge/X-@EphorisElysium-131a15?style=flat-square&logo=x"></a>
+  <a href="https://github.com/EphorisElysium/ephoris/actions/workflows/verify-vault.yml"><img alt="Vault bytecode verified" src="https://github.com/EphorisElysium/ephoris/actions/workflows/verify-vault.yml/badge.svg"></a>
   <img alt="Elysium" src="https://img.shields.io/badge/chain-Elysium%2099901-131a15?style=flat-square">
   <img alt="Simulation" src="https://img.shields.io/badge/simulation-debug__traceCall-2b2b2b?style=flat-square">
   <img alt="EIP-712" src="https://img.shields.io/badge/verdicts-EIP--712%20sealed-2b2b2b?style=flat-square">
